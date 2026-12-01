@@ -1,0 +1,14 @@
+Vokabeltrainer – Dateien für GitHub
+===================================
+
+1. Öffne "passwort-werkzeug.html" auf deinem PC (Chrome oder Edge),
+   lege dein Passwort fest und klicke auf "Geschützte index.html erstellen".
+2. Lade auf GitHub diese Dateien hoch:
+     index.html  (die gerade erzeugte, geschützte Datei)
+     manifest.webmanifest, sw.js, icon-192.png, icon-512.png, icon-maskable-512.png
+3. NICHT hochladen: passwort-werkzeug.html und vokabeltrainer-niveaus.html
+   (beide enthalten die App ungeschützt) und diese Anleitung.
+
+Hattest du früher schon eine ungeschützte index.html hochgeladen, ist sie im
+Verlauf des Repositorys noch sichtbar. Lösche dann das alte Repository
+(Settings → ganz unten "Delete this repository") und lege ein neues an.
