@@ -1,5 +1,5 @@
 // Vokabeltrainer – Service Worker: App offline verfügbar machen
-const VERSION = 'vt-2026-12-01e';
+const VERSION = 'vt-2026-12-08b';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
@@ -10,6 +10,9 @@ self.addEventListener('activate', e => {
     .then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== 'vt-media' && k !== 'vt-state').map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
+// Medien-Cache begrenzen (älteste Einträge zuerst löschen)
+async function trim(c, max) { const ks = await c.keys(); for (let i = 0; i < ks.length - max; i++) await c.delete(ks[i]); }
+
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
@@ -29,7 +32,7 @@ self.addEventListener('fetch', e => {
   if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname) || url.hostname === 'upload.wikimedia.org') {
     e.respondWith(caches.open('vt-media').then(async c => {
       const hit = await c.match(req);
-      const net = fetch(req).then(r => { if (r && (r.ok || r.type === 'opaque')) c.put(req, r.clone()); return r; }).catch(() => hit);
+      const net = fetch(req).then(r => { if (r && (r.ok || r.type === 'opaque')) c.put(req, r.clone()).then(() => trim(c, 150)); return r; }).catch(() => hit);
       return hit || net;
     }));
   }
