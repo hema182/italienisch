@@ -1,5 +1,5 @@
 // Vokabeltrainer – Service Worker: App offline verfügbar machen
-const VERSION = 'vt-2026-12-09d';
+const VERSION = 'vt-2026-12-11b';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
